@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Constellation of Data Visualization</title>
+<meta name="description" content="An interactive constellation of the people who shaped data visualization, from Playfair to D3.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to details and list view</a>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>A Constellation of Data Visualization</h1>
+    <p class="sub">27 people, from 1786 to today. Hover a star, click to explore.</p>
+  </div>
+  <div class="search" role="search">
+    <label for="search" class="sr-only">Search people or works</label>
+    <input id="search" type="search" placeholder="Search people or works…  ( / )" autocomplete="off"
+           aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
+    <ul id="search-results" role="listbox" hidden></ul>
+  </div>
+  <nav class="toplinks">
+    <button id="help-btn" class="ghost" aria-haspopup="dialog" title="How to use (?)">? Help</button>
+    <a class="ghost" href="how-claude-built-this.html">How Claude built this</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Constellation map">
+    <!-- Filters: grouped by question the user is asking -->
+    <details class="controls" id="controls" open>
+      <summary>Filters &amp; timeline</summary>
+      <fieldset>
+        <legend>Era <span class="hint">(click to show/hide)</span></legend>
+        <div id="era-chips" class="chips"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Connections</legend>
+        <div id="link-chips" class="chips"></div>
+      </fieldset>
+      <fieldset class="timeline">
+        <legend>Timeline <span class="hint">show work up to</span> <output id="year-out">2014</output></legend>
+        <div class="row">
+          <button id="play" class="icon" aria-label="Play timeline from 1786">▶</button>
+          <input id="year" type="range" min="1786" max="2014" step="1" value="2014" aria-label="Show people whose key work is up to this year">
+        </div>
+      </fieldset>
+      <button id="reset" class="ghost small">Reset everything</button>
+    </details>
+
+    <svg id="sky" role="img" aria-label="Network of data visualization pioneers. Use the list in the side panel for a text version."></svg>
+
+    <div class="zoom" aria-label="Zoom">
+      <button id="zoom-in"  class="icon" aria-label="Zoom in">+</button>
+      <button id="zoom-out" class="icon" aria-label="Zoom out">−</button>
+      <button id="zoom-fit" class="icon" aria-label="Fit all stars in view" title="Fit to view">⤢</button>
+    </div>
+
+    <div id="tooltip" role="tooltip" hidden></div>
+    <div id="empty" class="empty" hidden>
+      No stars match these filters. <button id="empty-reset" class="link">Reset filters</button>
+    </div>
+  </section>
+
+  <aside id="panel" class="panel" aria-live="polite" tabindex="-1"></aside>
+</main>
+
+<!-- First-visit guide -->
+<div id="onboard" class="modal" role="dialog" aria-modal="true" aria-labelledby="onboard-title" hidden>
+  <div class="card">
+    <h2 id="onboard-title">How to read this sky</h2>
+    <ol class="steps">
+      <li><span class="k">Stars</span> are people. Bigger stars have more connections. Color = era.</li>
+      <li><span class="k">Hover</span> a star to light up who it's connected to.</li>
+      <li><span class="k">Click</span> a star for its story; click a name in the panel to jump along the constellation.</li>
+      <li><span class="k">Filter</span> by era or connection type, or drag the timeline to watch the field grow.</li>
+      <li><span class="k">Drag</span> to pan, scroll or pinch to zoom. <kbd>/</kbd> searches, <kbd>Esc</kbd> clears.</li>
+    </ol>
+    <button id="onboard-close" class="primary">Start exploring</button>
+  </div>
+</div>
+
+<script src="d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
